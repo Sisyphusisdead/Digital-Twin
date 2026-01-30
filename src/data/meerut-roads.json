@@ -1,0 +1,166 @@
+{
+  "type": "FeatureCollection",
+  "name": "meerut_roads",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "name": "Delhi Road (NH-58)", "highway": "trunk", "lanes": 4, "capacity": 2500 },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[77.6500, 28.9500], [77.6700, 28.9650], [77.6900, 28.9750], [77.7064, 28.9845], [77.7200, 28.9950], [77.7400, 29.0100]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Hapur Bypass Road", "highway": "trunk", "lanes": 4, "capacity": 2200 },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[77.7064, 28.9845], [77.7250, 28.9700], [77.7400, 28.9550], [77.7600, 28.9400]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Bypass Road (Ring)", "highway": "trunk", "lanes": 4, "capacity": 2800 },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[77.6400, 28.9400], [77.6500, 28.9600], [77.6600, 28.9800], [77.6800, 29.0000], [77.7100, 29.0150], [77.7400, 29.0100]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Begum Bridge Road", "highway": "primary", "lanes": 2, "capacity": 1200 },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[77.6850, 28.9750], [77.6950, 28.9800], [77.7064, 28.9845], [77.7150, 28.9880]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Garh Road", "highway": "primary", "lanes": 2, "capacity": 1000 },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[77.7064, 28.9845], [77.7100, 28.9780], [77.7150, 28.9700], [77.7200, 28.9600]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Medical College Road", "highway": "primary", "lanes": 2, "capacity": 1100 },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[77.6900, 28.9950], [77.6980, 28.9900], [77.7064, 28.9845]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Railway Station Road", "highway": "primary", "lanes": 2, "capacity": 1300 },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[77.6800, 28.9850], [77.6900, 28.9848], [77.7000, 28.9846], [77.7064, 28.9845]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Shastri Nagar Road", "highway": "secondary", "lanes": 2, "capacity": 700 },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[77.6850, 28.9920], [77.6950, 28.9890], [77.7064, 28.9845]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Pallavpuram Road", "highway": "secondary", "lanes": 2, "capacity": 650 },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[77.7064, 28.9845], [77.7130, 28.9820], [77.7200, 28.9790], [77.7280, 28.9760]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Kanker Khera Road", "highway": "secondary", "lanes": 2, "capacity": 600 },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[77.6750, 28.9650], [77.6850, 28.9720], [77.6950, 28.9780], [77.7064, 28.9845]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Lalkurti Road", "highway": "secondary", "lanes": 2, "capacity": 750 },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[77.6850, 28.9700], [77.6950, 28.9760], [77.7064, 28.9845]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Court Road", "highway": "secondary", "lanes": 2, "capacity": 680 },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[77.7000, 28.9780], [77.7030, 28.9810], [77.7064, 28.9845], [77.7100, 28.9870]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Abu Lane", "highway": "residential", "lanes": 1, "capacity": 350 },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[77.6980, 28.9810], [77.7020, 28.9830], [77.7064, 28.9845]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Saket Road", "highway": "residential", "lanes": 1, "capacity": 400 },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[77.7064, 28.9845], [77.7100, 28.9890], [77.7130, 28.9930], [77.7160, 28.9970]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "City Center Ring", "highway": "secondary", "lanes": 2, "capacity": 800 },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[77.6980, 28.9900], [77.7100, 28.9900], [77.7100, 28.9800], [77.6980, 28.9800], [77.6980, 28.9900]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Nauchandi Road", "highway": "primary", "lanes": 2, "capacity": 950 },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[77.7064, 28.9845], [77.7000, 28.9920], [77.6930, 29.0000]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Modipuram Road", "highway": "primary", "lanes": 2, "capacity": 1050 },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[77.7064, 28.9845], [77.7100, 28.9950], [77.7150, 29.0050], [77.7200, 29.0150]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Partapur Road", "highway": "secondary", "lanes": 2, "capacity": 580 },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[77.6700, 28.9800], [77.6800, 28.9820], [77.6900, 28.9835], [77.7064, 28.9845]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Victoria Park Road", "highway": "residential", "lanes": 1, "capacity": 320 },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[77.7030, 28.9870], [77.7064, 28.9845], [77.7090, 28.9820]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Suraj Kund Road", "highway": "residential", "lanes": 1, "capacity": 380 },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[77.6950, 28.9850], [77.7000, 28.9847], [77.7064, 28.9845]]
+      }
+    }
+  ]
+}

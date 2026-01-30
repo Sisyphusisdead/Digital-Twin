@@ -1,65 +1,121 @@
-import Image from "next/image";
+'use client';
+
+import dynamic from 'next/dynamic';
+import Sidebar from '@/components/UI/Sidebar';
+import AnalysisPanel from '@/components/UI/AnalysisPanel';
+import { motion } from 'framer-motion';
+import { useAppStore } from '@/store/appStore';
+
+// Dynamically import CityMap to avoid SSR issues with Leaflet
+const CityMap = dynamic(() => import('@/components/Map/CityMap'), {
+  ssr: false,
+  loading: () => (
+    <div className="w-full h-full flex items-center justify-center bg-slate-900">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.8 }}
+        animate={{ opacity: 1, scale: 1 }}
+        className="text-center"
+      >
+        <div className="text-6xl mb-4">🏙️</div>
+        <div className="text-2xl font-bold text-white mb-2">Meerut Digital Twin</div>
+        <div className="text-slate-400">Loading city data...</div>
+        <motion.div
+          className="mt-4 w-48 h-1 bg-slate-700 rounded-full overflow-hidden mx-auto"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+        >
+          <motion.div
+            className="h-full bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full"
+            initial={{ width: 0 }}
+            animate={{ width: '100%' }}
+            transition={{ duration: 2, ease: 'easeInOut' }}
+          />
+        </motion.div>
+      </motion.div>
+    </div>
+  ),
+});
 
 export default function Home() {
+  const { mode } = useAppStore();
+
+  const getModeTitle = () => {
+    switch (mode) {
+      case 'metro': return '🚇 Metro Planning Mode';
+      case 'traffic': return '🚗 Traffic Simulation';
+      case 'events': return '📅 Event Management';
+      case 'sustainability': return '🌱 Sustainability Dashboard';
+      case 'emergency': return '🚨 Emergency Response';
+      default: return '🏙️ Explore Meerut';
+    }
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="relative w-screen h-screen overflow-hidden bg-slate-900">
+      {/* Sidebar Navigation */}
+      <Sidebar />
+
+      {/* Main Map Area */}
+      <main className="ml-20 h-full relative">
+        {/* Top Bar */}
+        <motion.header
+          initial={{ y: -50, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          className="absolute top-0 left-0 right-0 z-30 p-4"
+        >
+          <div className="flex items-center justify-between">
+            <div className="bg-slate-900/80 backdrop-blur-xl px-6 py-3 rounded-2xl border border-slate-700/50">
+              <h1 className="text-lg font-bold text-white">{getModeTitle()}</h1>
+            </div>
+
+            <div className="flex gap-3">
+              <div className="bg-slate-900/80 backdrop-blur-xl px-4 py-2 rounded-xl border border-slate-700/50 text-sm text-slate-300">
+                📍 Meerut, Uttar Pradesh
+              </div>
+              <div className="bg-slate-900/80 backdrop-blur-xl px-4 py-2 rounded-xl border border-slate-700/50 text-sm text-slate-300">
+                🌡️ 28°C
+              </div>
+            </div>
+          </div>
+        </motion.header>
+
+        {/* Map Container */}
+        <div className="w-full h-full">
+          <CityMap />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+
+        {/* Mode Instructions */}
+        <motion.div
+          key={mode}
+          initial={{ y: 50, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          className="absolute bottom-6 left-6 right-96 z-30"
+        >
+          <div className="bg-slate-900/80 backdrop-blur-xl px-6 py-4 rounded-2xl border border-slate-700/50">
+            {mode === 'explore' && (
+              <p className="text-slate-300">🗺️ Explore the digital twin of Meerut. Use the sidebar to switch modes.</p>
+            )}
+            {mode === 'metro' && (
+              <p className="text-slate-300">🚇 Click on the map to plan metro stations. The AI will suggest optimal routes.</p>
+            )}
+            {mode === 'traffic' && (
+              <p className="text-slate-300">🚗 Click on roads to block them and see how traffic redistributes. Use this for event planning.</p>
+            )}
+            {mode === 'events' && (
+              <p className="text-slate-300">📅 Select roads to block for festivals like Nauchandi Mela. View traffic impact in the analysis panel.</p>
+            )}
+            {mode === 'sustainability' && (
+              <p className="text-slate-300">🌱 View carbon savings from metro, air quality impact, and green space recommendations.</p>
+            )}
+            {mode === 'emergency' && (
+              <p className="text-slate-300">🚨 Simulate emergency vehicle routing. See how blocked roads affect response times.</p>
+            )}
+          </div>
+        </motion.div>
       </main>
+
+      {/* Analysis Panel */}
+      <AnalysisPanel />
     </div>
   );
 }
